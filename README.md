@@ -4,7 +4,7 @@ An early standalone Glulx player for the ZX Spectrum Next and compatible 2 MiB s
 
 ## Play a game
 
-1. Extract the player ZIP into a folder on the SD card.
+1. [Download the pre-built player ZIP](https://github.com/bananaretrotv-lab/glulx-next/releases/download/v0.1.0/glulx-next-v0.1.0.zip) and extract it into a folder on the SD card.
 2. Put your story in the same folder as `text-game.nex`. Name it `GAME.GBLORB`, `GAME.GLB`, or `GAME.ULX`.
 3. Launch `text-game.nex` from the Next browser. Use a separate folder per game because each folder uses `GAME.SAV` and `GAME.BAK`.
 
