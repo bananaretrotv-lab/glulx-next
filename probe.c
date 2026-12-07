@@ -196,8 +196,8 @@ int main(void)
 #ifdef NEXT_BLACK_THEME
     uint8_t original_border = (*(volatile uint8_t *)0x5c48 >> 3) & 7;
 #endif
-    story_memory_init();
     ZXN_WRITE_REG(REG_TURBO_MODE, 3);
+    story_memory_init();
 #ifdef NEXT_BLACK_THEME
     zx_border(0);
     zx_cls(0x47);

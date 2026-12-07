@@ -236,9 +236,12 @@ try {
                     $scan = '(?m)^(\s*call )asm_in_inkey\b'
                     if ([regex]::Matches($keyboard, $scan).Count -ne 2) { throw 'Unexpected z88dk keyboard driver' }
                     $keyboard = $keyboard -replace $scan, '${1}audio_keyboard_scan'
+                    $delay = '(?m)^(\s*call )asm_z80_delay_ms\b'
+                    if ([regex]::Matches($keyboard, $delay).Count -ne 1) { throw 'Unexpected z88dk keyboard delay' }
+                    $keyboard = $keyboard -replace $delay, '${1}next_keyboard_delay'
                     $keyboard += @'
 
-EXTERN _next_audio_poll
+EXTERN _next_audio_poll, next_keyboard_delay
 audio_keyboard_scan:
     push bc
     push de
@@ -250,7 +253,10 @@ audio_keyboard_scan:
     jp asm_in_inkey
 '@
                     Set-Content -LiteralPath audio-keyboard.asm -Value $keyboard -Encoding ascii
-                    $extraSources += 'audio-keyboard.asm'
+                    $extraSources += @('audio-keyboard.asm', '../../next-keyboard-delay.asm')
+                    $profile += @('-pragma-define:CRT_ITERM_INKEY_DEBOUNCE=15',
+                        '-pragma-define:CRT_ITERM_INKEY_REPEAT_START=500',
+                        '-pragma-define:CRT_ITERM_INKEY_REPEAT_RATE=75')
                 }
             } else {
                 $profile += @('-pragma-define:CRT_OTERM_WINDOW_Y=1', '-pragma-define:CRT_OTERM_WINDOW_HEIGHT=23')

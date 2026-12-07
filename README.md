@@ -4,7 +4,7 @@ An early standalone Glulx player for the ZX Spectrum Next and compatible 2 MiB s
 
 ## Play a game
 
-1. [Download the pre-built player ZIP](https://github.com/bananaretrotv-lab/glulx-next/releases/download/v0.1.0/glulx-next-v0.1.0.zip) and extract it into a folder on the SD card.
+1. [Download the pre-built player ZIP](https://github.com/bananaretrotv-lab/glulx-next/releases/download/v0.1.1/glulx-next-v0.1.1.zip) and extract it into a folder on the SD card.
 2. Put your story in the same folder as `text-game.nex`. Name it `GAME.GBLORB`, `GAME.GLB`, or `GAME.ULX`.
 3. Launch `text-game.nex` from the Next browser. Use a separate folder per game because each folder uses `GAME.SAV` and `GAME.BAK`.
 
@@ -17,6 +17,10 @@ Type `/` by itself and press Enter to hide or show illustrations without advanci
 - Blorb pictures support 256 × 104 non-interlaced PNGs with 8-bit indexed, RGB or RGBA samples. The player converts them to RGB332. Indexed and RGBA transparency can be fully transparent or fully opaque.
 - Bundled sound uses signed 8-bit mono AIFF at 8 kHz, with COMM followed by SSND and up to 240,000 samples per resource. Two channels can mix a loop and a one-shot effect.
 - Illustrated Adventure was tested on the N-GO for graphics, layered audio, save, restore, restart, undo and exit. Cloak of Darkness and ZIL Experiment reached their endings in CSpect. Command latency varies. One N-GO Adventure lamp pickup took roughly 15 seconds, with smooth audio.
+
+## Keyboard timing
+
+The standalone player starts at 28 MHz. The keyboard driver scales its delay to the actual Next CPU speed and uses a longer debounce and repeat interval. The updated player passed story replays in CSpect. Confirmation of key repeat on physical hardware is pending.
 
 ## Build
 
